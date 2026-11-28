@@ -1,6 +1,43 @@
+# ===========================================================================
+# CASE 15: JALUR EVAKUASI PALING AMAN (MINIMUM RISK SPANNING TREE / MST)
+# Studi Kasus: Kebakaran Auckland Rest Home (NZFS Heads Up Issue 002)
+# ===========================================================================
+# MAKNA BOBOT (weight):
+#   weight = waktu tempuh efektif berbasis risiko (detik ekuivalen).
+#   SEMAKIN KECIL weight = SEMAKIN AMAN & CEPAT dilalui.
+#   SEMAKIN BESAR weight = SEMAKIN BERBAHAYA (asap tebal / pintu terhambat).
+#   weight = 999.0       = BLOKADE TOTAL (untenable / tidak dapat dilalui).
+#
+# FORMULA BOBOT:
+#   w(u, v) = (L / v_base) * alpha_smoke * beta_safety + p_door
+#   - L           : jarak fisik (meter), kalibrasi pos 1 unit ~= 1.0 m
+#                   berdasarkan lebar Lounge denah asli (4500 mm = 4.5 m).
+#   - v_base      : kecepatan evakuasi lansia/rest home (SFPE Handbook):
+#                   koridor datar = 0.80 m/s, tangga = 0.52 m/s.
+#   - alpha_smoke : pengali ketebalan asap dari risiko terburuk max(u, v)
+#                   (Jin 1978, NFPA 101/92, NZBC C/VM2):
+#                   1 aman (V>=10m)=1.0, 3 sedang (5-10m)=2.0,
+#                   4 tinggi (2-5m)=4.0, 5 titik api (<2m)=8.0.
+#   - beta_safety : faktor geometri jalur (Permen PU 26/2008, SNI 03-1746-2000):
+#                   koridor standar=1.0, tangga=1.1, exit terkunci/sempit=1.3.
+#   - p_door      : penalti pintu (detik) (Permen PU 26/2008 & Heads Up 002):
+#                   terbuka=0, pintu kamar/ramp=+2, smoke stop door X=+5,
+#                   pintu exit kunci digital=+15.
+# ===========================================================================
+
 case_id: "case_15_pintu_sekat_terkunci"
-title: "Jaringan Komunikasi: Pintu Sekat Otomatis Terkunci (Re-Koneksi Sinyal)"
-description: "Skenario N=5 berbasis Minimum Spanning Tree (MST). Terkuncinya pintu sekat otomatis memutus kabel kontrol utama, menuntut pembentukan kembali jaringan topologi sinyal sirkuit dengan total jarak/kabel minimum."
+title: "Jalur Evakuasi Paling Aman: Rekonfigurasi Backbone MST Saat Asap & Pintu Sekat Terkunci"
+description: >
+  Skenario N=27 berbasis Minimum Spanning Tree (Minimum Risk Spanning Tree)
+  dari denah kebakaran Auckland Rest Home (NZFS Heads Up Issue 002).
+  Bobot sisi menyatakan waktu tempuh efektif berbasis risiko evakuasi
+  (detik ekuivalen: semakin kecil semakin aman), dihitung dari jarak fisik,
+  kecepatan berjalan penghuni (SFPE Handbook), faktor ketebalan asap
+  (Jin 1978, NFPA 101, NZBC C/VM2), serta faktor keamanan jalur dan penalti
+  pintu (Permen PU No. 26/PRT/M/2008, SNI 03-1746-2000). Simulasi menguji
+  rekonfigurasi MST terhadap dua tahap gangguan dinamis: (t1) asap menebal
+  di jalur luar Ramp dan (t2) jalur pintu ganda menuju Lounge menjadi
+  untenable (blokade total 999.0).
 
 nodes:
   # ---------- AREA 1 (sayap barat) ----------
@@ -91,135 +128,155 @@ nodes:
 
 edges:
   # ---------- Area 1 ----------
-  - from: 0     # V1 - V6
+  - from: 0     # V1 - V6 | L=2.26m, risk=1, alpha=1.0, beta=1.0, p_door=2.0 (Pintu Kamar)
     to: 5
-    weight: 1.0
+    weight: 4.82
     capacity: 1.0
-  - from: 2     # V3 - V6
+  - from: 2     # V3 - V6 | L=2.9m, risk=1, alpha=1.0, beta=1.0, p_door=2.0 (Pintu Kamar)
     to: 5
-    weight: 1.0
+    weight: 5.62
     capacity: 1.0
-  - from: 1     # V2 - V7
+  - from: 1     # V2 - V7 | L=3.05m, risk=1, alpha=1.0, beta=1.0, p_door=2.0 (Pintu Kamar)
     to: 6
-    weight: 1.0
+    weight: 5.81
     capacity: 1.0
-  - from: 3     # V4 - V7
+  - from: 3     # V4 - V7 | L=2.52m, risk=1, alpha=1.0, beta=1.0, p_door=2.0 (Pintu Kamar)
     to: 6
-    weight: 1.0
+    weight: 5.15
     capacity: 1.0
-  - from: 4     # V5 - V7
+  - from: 4     # V5 - V7 | L=3.4m, risk=3, alpha=2.0, beta=1.0, p_door=2.0 (Pintu Kamar)
     to: 6
-    weight: 1.0
+    weight: 10.5
     capacity: 1.0
-  - from: 5     # V6 - V7
+  - from: 5     # V6 - V7 | L=2.83m, risk=1, alpha=1.0, beta=1.0, p_door=0.0 (Koridor / Jalur Terbuka)
     to: 6
-    weight: 1.0
+    weight: 3.54
     capacity: 1.0
-  - from: 6     # V7 - V8
+  - from: 6     # V7 - V8 | L=3.19m, risk=3, alpha=2.0, beta=1.0, p_door=0.0 (Koridor / Jalur Terbuka)
     to: 7
-    weight: 1.0
+    weight: 7.97
     capacity: 1.0
-  - from: 5     # V6 - V9
+  - from: 5     # V6 - V9 | L=1.53m, risk=1, alpha=1.0, beta=1.0, p_door=5.0 (Smoke Stop Door X)
     to: 8
-    weight: 1.0
+    weight: 6.91
     capacity: 1.0
-  - from: 8     # V9 - V10
+  - from: 8     # V9 - V10 | L=1.44m, risk=1, alpha=1.0, beta=1.0, p_door=0.0 (Koridor / Jalur Terbuka)
     to: 9
-    weight: 1.0
+    weight: 1.8
     capacity: 1.0
-  - from: 7     # V8 - V11
+  - from: 7     # V8 - V11 | L=2.85m, risk=3, alpha=2.0, beta=1.0, p_door=5.0 (Smoke Stop Door X)
     to: 10
-    weight: 1.0
+    weight: 12.12
     capacity: 1.0
-  - from: 10    # V11 - V12
+  - from: 10     # V11 - V12 | L=2.06m, risk=1, alpha=1.0, beta=1.0, p_door=0.0 (Koridor / Jalur Terbuka)
     to: 11
-    weight: 1.0
+    weight: 2.57
     capacity: 1.0
-  - from: 7     # V8 - V13
+  - from: 7     # V8 - V13 | L=2.75m, risk=3, alpha=2.0, beta=1.0, p_door=2.0 (Pintu Ramp / Fire Crew)
     to: 12
-    weight: 1.0
+    weight: 8.88
     capacity: 1.0
   # ---------- Zona api ----------
-  - from: 7     # V8 - V14
+  - from: 7     # V8 - V14 | L=1.84m, risk=4, alpha=4.0, beta=1.0, p_door=5.0 (Smoke Stop Door X)
     to: 13
-    weight: 1.0
+    weight: 14.2
     capacity: 1.0
-  - from: 13    # V14 - V15
+  - from: 13     # V14 - V15 | L=2.46m, risk=5, alpha=8.0, beta=1.0, p_door=0.0 (Koridor / Jalur Terbuka)
     to: 14
-    weight: 1.0
+    weight: 24.6
     capacity: 1.0
-  - from: 14    # V15 - V16
+  - from: 14     # V15 - V16 | L=2.22m, risk=5, alpha=8.0, beta=1.0, p_door=0.0 (Koridor / Jalur Terbuka)
     to: 15
-    weight: 1.0
+    weight: 22.2
     capacity: 1.0
-  - from: 15    # V16 - V22
+  - from: 15     # V16 - V22 | L=1.42m, risk=4, alpha=4.0, beta=1.0, p_door=5.0 (Smoke Stop Door X)
     to: 21
-    weight: 1.0
+    weight: 12.1
     capacity: 1.0
   # ---------- Area 2 ----------
-  - from: 16    # V17 - V22
+  - from: 16     # V17 - V22 | L=3.01m, risk=4, alpha=4.0, beta=1.0, p_door=2.0 (Pintu Kamar)
     to: 21
-    weight: 1.0
+    weight: 17.05
     capacity: 1.0
-  - from: 17    # V18 - V22
+  - from: 17     # V18 - V22 | L=3.01m, risk=4, alpha=4.0, beta=1.0, p_door=2.0 (Pintu Kamar)
     to: 21
-    weight: 1.0
+    weight: 17.05
     capacity: 1.0
-  - from: 18    # V19 - V22
+  - from: 18     # V19 - V22 | L=3.11m, risk=4, alpha=4.0, beta=1.0, p_door=2.0 (Pintu Kamar)
     to: 21
-    weight: 1.0
+    weight: 17.55
     capacity: 1.0
-  - from: 18    # V19 - V23
+  - from: 18     # V19 - V23 | L=3.11m, risk=4, alpha=4.0, beta=1.0, p_door=2.0 (Pintu Kamar)
     to: 22
-    weight: 1.0
+    weight: 17.55
     capacity: 1.0
-  - from: 17    # V18 - V23
+  - from: 17     # V18 - V23 | L=3.4m, risk=3, alpha=2.0, beta=1.0, p_door=2.0 (Pintu Kamar)
     to: 22
-    weight: 1.0
+    weight: 10.5
     capacity: 1.0
-  - from: 19    # V20 - V23
+  - from: 19     # V20 - V23 | L=2.79m, risk=3, alpha=2.0, beta=1.0, p_door=2.0 (Pintu Kamar)
     to: 22
-    weight: 1.0
+    weight: 8.97
     capacity: 1.0
-  - from: 20    # V21 - V23
+  - from: 20     # V21 - V23 | L=4.6m, risk=3, alpha=2.0, beta=1.0, p_door=2.0 (Pintu Kamar)
     to: 22
-    weight: 1.0
+    weight: 13.5
     capacity: 1.0
-  - from: 21    # V22 - V23
+  - from: 21     # V22 - V23 | L=1.96m, risk=4, alpha=4.0, beta=1.0, p_door=0.0 (Koridor / Jalur Terbuka)
     to: 22
-    weight: 1.0
+    weight: 9.8
     capacity: 1.0
-  - from: 21    # V22 - V24
+  - from: 21     # V22 - V24 | L=3.72m, risk=4, alpha=4.0, beta=1.0, p_door=0.0 (Koridor / Jalur Terbuka)
     to: 23
-    weight: 1.0
+    weight: 18.6
     capacity: 1.0
-  - from: 22    # V23 - V24
+  - from: 22     # V23 - V24 | L=2.73m, risk=3, alpha=2.0, beta=1.0, p_door=0.0 (Koridor / Jalur Terbuka)
     to: 23
-    weight: 1.0
+    weight: 6.82
     capacity: 1.0
-  - from: 23    # V24 - V25
+  - from: 23     # V24 - V25 | L=2.11m, risk=4, alpha=4.0, beta=1.3, p_door=15.0 (Pintu Exit Kunci Digital)
     to: 24
-    weight: 1.0
+    weight: 28.71
     capacity: 1.0
-  - from: 24    # V25 - V26
+  - from: 24     # V25 - V26 | L=1.93m, risk=4, alpha=4.0, beta=1.1, p_door=0.0 (Koridor / Jalur Terbuka)
     to: 25
-    weight: 1.0
+    weight: 16.33
     capacity: 1.0
   # ---------- Menuju titik kumpul ----------
-  - from: 11    # V12 - V27
+  - from: 11     # V12 - V27 | L=14.16m, risk=1, alpha=1.0, beta=1.0, p_door=0.0 (Koridor / Jalur Terbuka)
     to: 26
-    weight: 1.0
+    weight: 17.7
     capacity: 1.0
-  - from: 12    # V13 - V27
+  - from: 12     # V13 - V27 | L=12.75m, risk=1, alpha=1.0, beta=1.0, p_door=0.0 (Koridor / Jalur Terbuka)
     to: 26
-    weight: 1.0
+    weight: 15.94
     capacity: 1.0
-  - from: 25    # V26 - V27
+  - from: 25     # V26 - V27 | L=6.13m, risk=1, alpha=1.0, beta=1.0, p_door=0.0 (Koridor / Jalur Terbuka)
     to: 26
-    weight: 1.0
+    weight: 7.66
     capacity: 1.0
 
 execution_plan:
   start_node: 22   # V23 - Koridor Area 2 Tengah (5 orang dievakuasi)
   goal_node: 26    # V27 - Titik Kumpul
-  events: []
+  events:
+    - step: 1
+      type: "DYNAMIC_EDGE_WEIGHT"
+      target_edge: [12, 26]
+      new_weight: 31.88
+      description: >
+        Tahap t1 (Asap Menyebar ke Jalur Ramp): Kepulan asap keluar melalui
+        pintu Ramp (V13 -> V27) menurunkan visibilitas dari aman (>=10 m,
+        alpha=1.0) menjadi waspada/sedang (5-10 m, alpha=2.0), sehingga bobot
+        risiko naik dari 15.94 menjadi 31.88. MST melepas sisi (12, 26) dan
+        beralih ke jalur cadangan Hospital/Admin (11, 26) berbobot 17.70.
+    - step: 2
+      type: "DYNAMIC_EDGE_WEIGHT"
+      target_edge: [13, 14]
+      new_weight: 999.0
+      description: >
+        Tahap t2 (Lounge Untenable / Blokade Total): Api di Lounge (V15)
+        membesar hingga visibilitas <2 m (untenable) dan pintu ganda V14
+        tidak lagi layak dilalui (bobot = 999.0). MST terputus menjadi dua
+        subtree lalu direkonfigurasi menggunakan jalur Pintu Exit Kunci
+        Digital Area 2 (23, 24) berbobot 28.71 sebagai sisi pengganti.
