@@ -1,0 +1,1920 @@
+{
+  "metadata": {
+    "case_id": "case_15_pintu_sekat_terkunci",
+    "title": "Jalur Evakuasi Paling Aman: Rekonfigurasi Backbone MST Saat Asap & Pintu Sekat Terkunci",
+    "description": "Skenario N=27 berbasis Minimum Spanning Tree (Minimum Risk Spanning Tree) dari denah kebakaran Auckland Rest Home (NZFS Heads Up Issue 002). Bobot sisi menyatakan waktu tempuh efektif berbasis risiko evakuasi (detik ekuivalen: semakin kecil semakin aman), dihitung dari jarak fisik, kecepatan berjalan penghuni (SFPE Handbook), faktor ketebalan asap (Jin 1978, NFPA 101, NZBC C/VM2), serta faktor keamanan jalur dan penalti pintu (Permen PU No. 26/PRT/M/2008, SNI 03-1746-2000). Simulasi menguji rekonfigurasi MST terhadap dua tahap gangguan dinamis: (t1) asap menebal di jalur luar Ramp dan (t2) jalur pintu ganda menuju Lounge menjadi untenable (blokade total 999.0).\n",
+    "algorithm": "StaticKruskal"
+  },
+  "total_steps": 83,
+  "initial_topology": {
+    "nodes": [
+      {
+        "id": 0,
+        "label": "V1 - Bedroom 1A (Area 1, atas kiri)",
+        "pos": [
+          2.8,
+          7.5
+        ]
+      },
+      {
+        "id": 1,
+        "label": "V2 - Bedroom 1B (Area 1, atas kanan)",
+        "pos": [
+          4.5,
+          7.5
+        ]
+      },
+      {
+        "id": 2,
+        "label": "V3 - Bedroom 1C (Area 1, bawah kiri)",
+        "pos": [
+          3.2,
+          2.4
+        ]
+      },
+      {
+        "id": 3,
+        "label": "V4 - Bedroom 1D (Area 1, bawah tengah)",
+        "pos": [
+          5.8,
+          2.4
+        ]
+      },
+      {
+        "id": 4,
+        "label": "V5 - Bedroom 1E (Area 1, bawah kanan, berbatasan Lounge)",
+        "pos": [
+          8.4,
+          2.4
+        ]
+      },
+      {
+        "id": 5,
+        "label": "V6 - Koridor Area 1 Barat",
+        "pos": [
+          3.3,
+          5.3
+        ]
+      },
+      {
+        "id": 6,
+        "label": "V7 - Koridor Area 1 Tengah",
+        "pos": [
+          6.1,
+          4.9
+        ]
+      },
+      {
+        "id": 7,
+        "label": "V8 - Koridor Area 1 Timur (Persimpangan Ramp)",
+        "pos": [
+          8.8,
+          6.6
+        ]
+      },
+      {
+        "id": 8,
+        "label": "V9 - Smoke Stop Door X-Barat",
+        "pos": [
+          1.8,
+          5.0
+        ]
+      },
+      {
+        "id": 9,
+        "label": "V10 - Lounge Barat (Refuge)",
+        "pos": [
+          1.0,
+          3.8
+        ]
+      },
+      {
+        "id": 10,
+        "label": "V11 - Smoke Stop Door X-Utara",
+        "pos": [
+          7.9,
+          9.3
+        ]
+      },
+      {
+        "id": 11,
+        "label": "V12 - Koridor ke Hospital / Admin / Area Merokok Outdoor",
+        "pos": [
+          8.4,
+          11.3
+        ]
+      },
+      {
+        "id": 12,
+        "label": "V13 - Ramp (Pintu Masuk Fire Crew)",
+        "pos": [
+          10.3,
+          8.9
+        ]
+      },
+      {
+        "id": 13,
+        "label": "V14 - Smoke Stop Door X (Area 1 -> Lounge, Pintu Ganda)",
+        "pos": [
+          9.7,
+          5.0
+        ]
+      },
+      {
+        "id": 14,
+        "label": "V15 - LOUNGE (Titik Api)",
+        "pos": [
+          11.9,
+          3.9
+        ]
+      },
+      {
+        "id": 15,
+        "label": "V16 - Smoke Stop Door X (Lounge -> Area 2)",
+        "pos": [
+          14.1,
+          3.6
+        ]
+      },
+      {
+        "id": 16,
+        "label": "V17 - Bedroom 2A (Area 2, atas kiri)",
+        "pos": [
+          14.1,
+          7.3
+        ]
+      },
+      {
+        "id": 17,
+        "label": "V18 - Bedroom 2B (Area 2, atas kanan)",
+        "pos": [
+          16.3,
+          7.3
+        ]
+      },
+      {
+        "id": 18,
+        "label": "V19 - Bedroom 2C (Area 2, bawah kiri)",
+        "pos": [
+          15.4,
+          1.4
+        ]
+      },
+      {
+        "id": 19,
+        "label": "V20 - Bedroom 2D (Area 2, bawah tengah)",
+        "pos": [
+          18.1,
+          1.4
+        ]
+      },
+      {
+        "id": 20,
+        "label": "V21 - Bedroom 2E (Area 2, bawah kanan)",
+        "pos": [
+          20.9,
+          1.4
+        ]
+      },
+      {
+        "id": 21,
+        "label": "V22 - Koridor Area 2 Barat",
+        "pos": [
+          15.2,
+          4.5
+        ]
+      },
+      {
+        "id": 22,
+        "label": "V23 - Koridor Area 2 Tengah (5 Orang Dievakuasi)",
+        "pos": [
+          17.1,
+          4.0
+        ]
+      },
+      {
+        "id": 23,
+        "label": "V24 - Koridor Area 2 Utara (Menuju Exit)",
+        "pos": [
+          18.4,
+          6.4
+        ]
+      },
+      {
+        "id": 24,
+        "label": "V25 - Pintu Exit Kunci Digital",
+        "pos": [
+          17.3,
+          8.2
+        ]
+      },
+      {
+        "id": 25,
+        "label": "V26 - Tangga Up (Luar Pintu Exit)",
+        "pos": [
+          19.1,
+          7.5
+        ]
+      },
+      {
+        "id": 26,
+        "label": "V27 - Titik Kumpul / Area Aman Luar (Goal)",
+        "pos": [
+          22.5,
+          12.6
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": 0,
+        "to": 5,
+        "weight": 4.82
+      },
+      {
+        "from": 1,
+        "to": 6,
+        "weight": 5.81
+      },
+      {
+        "from": 2,
+        "to": 5,
+        "weight": 5.62
+      },
+      {
+        "from": 3,
+        "to": 6,
+        "weight": 5.15
+      },
+      {
+        "from": 4,
+        "to": 6,
+        "weight": 10.5
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "weight": 3.54
+      },
+      {
+        "from": 5,
+        "to": 8,
+        "weight": 6.91
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "weight": 7.97
+      },
+      {
+        "from": 7,
+        "to": 10,
+        "weight": 12.12
+      },
+      {
+        "from": 7,
+        "to": 12,
+        "weight": 8.88
+      },
+      {
+        "from": 7,
+        "to": 13,
+        "weight": 14.2
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "weight": 1.8
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "weight": 2.57
+      },
+      {
+        "from": 11,
+        "to": 26,
+        "weight": 17.7
+      },
+      {
+        "from": 12,
+        "to": 26,
+        "weight": 15.94
+      },
+      {
+        "from": 13,
+        "to": 14,
+        "weight": 24.6
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "weight": 22.2
+      },
+      {
+        "from": 15,
+        "to": 21,
+        "weight": 12.1
+      },
+      {
+        "from": 16,
+        "to": 21,
+        "weight": 17.05
+      },
+      {
+        "from": 17,
+        "to": 21,
+        "weight": 17.05
+      },
+      {
+        "from": 17,
+        "to": 22,
+        "weight": 10.5
+      },
+      {
+        "from": 18,
+        "to": 21,
+        "weight": 17.55
+      },
+      {
+        "from": 18,
+        "to": 22,
+        "weight": 17.55
+      },
+      {
+        "from": 19,
+        "to": 22,
+        "weight": 8.97
+      },
+      {
+        "from": 20,
+        "to": 22,
+        "weight": 13.5
+      },
+      {
+        "from": 21,
+        "to": 22,
+        "weight": 9.8
+      },
+      {
+        "from": 21,
+        "to": 23,
+        "weight": 18.6
+      },
+      {
+        "from": 22,
+        "to": 23,
+        "weight": 6.82
+      },
+      {
+        "from": 23,
+        "to": 24,
+        "weight": 28.71
+      },
+      {
+        "from": 24,
+        "to": 25,
+        "weight": 16.33
+      },
+      {
+        "from": 25,
+        "to": 26,
+        "weight": 7.66
+      }
+    ]
+  },
+  "raw_quantitative_trace": [
+    {
+      "step": 1,
+      "event_type": "INITIALIZATION",
+      "mutations": {
+        "total_edges": 31,
+        "sorted_edges": [
+          [
+            8,
+            9,
+            1.8
+          ],
+          [
+            10,
+            11,
+            2.57
+          ],
+          [
+            5,
+            6,
+            3.54
+          ],
+          [
+            0,
+            5,
+            4.82
+          ],
+          [
+            3,
+            6,
+            5.15
+          ],
+          [
+            2,
+            5,
+            5.62
+          ],
+          [
+            1,
+            6,
+            5.81
+          ],
+          [
+            22,
+            23,
+            6.82
+          ],
+          [
+            5,
+            8,
+            6.91
+          ],
+          [
+            25,
+            26,
+            7.66
+          ],
+          [
+            6,
+            7,
+            7.97
+          ],
+          [
+            7,
+            12,
+            8.88
+          ],
+          [
+            19,
+            22,
+            8.97
+          ],
+          [
+            21,
+            22,
+            9.8
+          ],
+          [
+            4,
+            6,
+            10.5
+          ],
+          [
+            17,
+            22,
+            10.5
+          ],
+          [
+            15,
+            21,
+            12.1
+          ],
+          [
+            7,
+            10,
+            12.12
+          ],
+          [
+            20,
+            22,
+            13.5
+          ],
+          [
+            7,
+            13,
+            14.2
+          ],
+          [
+            12,
+            26,
+            15.94
+          ],
+          [
+            24,
+            25,
+            16.33
+          ],
+          [
+            16,
+            21,
+            17.05
+          ],
+          [
+            17,
+            21,
+            17.05
+          ],
+          [
+            18,
+            21,
+            17.55
+          ],
+          [
+            18,
+            22,
+            17.55
+          ],
+          [
+            11,
+            26,
+            17.7
+          ],
+          [
+            21,
+            23,
+            18.6
+          ],
+          [
+            14,
+            15,
+            22.2
+          ],
+          [
+            13,
+            14,
+            24.6
+          ],
+          [
+            23,
+            24,
+            28.71
+          ]
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          8,
+          9
+        ],
+        "weight": 1.8,
+        "current_mst_count": 1,
+        "total_cost": 1.8
+      }
+    },
+    {
+      "step": 3,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          10,
+          11
+        ],
+        "weight": 2.57,
+        "current_mst_count": 2,
+        "total_cost": 4.37
+      }
+    },
+    {
+      "step": 4,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          5,
+          6
+        ],
+        "weight": 3.54,
+        "current_mst_count": 3,
+        "total_cost": 7.91
+      }
+    },
+    {
+      "step": 5,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          0,
+          5
+        ],
+        "weight": 4.82,
+        "current_mst_count": 4,
+        "total_cost": 12.73
+      }
+    },
+    {
+      "step": 6,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          3,
+          6
+        ],
+        "weight": 5.15,
+        "current_mst_count": 5,
+        "total_cost": 17.880000000000003
+      }
+    },
+    {
+      "step": 7,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          2,
+          5
+        ],
+        "weight": 5.62,
+        "current_mst_count": 6,
+        "total_cost": 23.500000000000004
+      }
+    },
+    {
+      "step": 8,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          1,
+          6
+        ],
+        "weight": 5.81,
+        "current_mst_count": 7,
+        "total_cost": 29.310000000000002
+      }
+    },
+    {
+      "step": 9,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          22,
+          23
+        ],
+        "weight": 6.82,
+        "current_mst_count": 8,
+        "total_cost": 36.13
+      }
+    },
+    {
+      "step": 10,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          5,
+          8
+        ],
+        "weight": 6.91,
+        "current_mst_count": 9,
+        "total_cost": 43.040000000000006
+      }
+    },
+    {
+      "step": 11,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          25,
+          26
+        ],
+        "weight": 7.66,
+        "current_mst_count": 10,
+        "total_cost": 50.7
+      }
+    },
+    {
+      "step": 12,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          6,
+          7
+        ],
+        "weight": 7.97,
+        "current_mst_count": 11,
+        "total_cost": 58.67
+      }
+    },
+    {
+      "step": 13,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          7,
+          12
+        ],
+        "weight": 8.88,
+        "current_mst_count": 12,
+        "total_cost": 67.55
+      }
+    },
+    {
+      "step": 14,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          19,
+          22
+        ],
+        "weight": 8.97,
+        "current_mst_count": 13,
+        "total_cost": 76.52
+      }
+    },
+    {
+      "step": 15,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          21,
+          22
+        ],
+        "weight": 9.8,
+        "current_mst_count": 14,
+        "total_cost": 86.32
+      }
+    },
+    {
+      "step": 16,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          4,
+          6
+        ],
+        "weight": 10.5,
+        "current_mst_count": 15,
+        "total_cost": 96.82
+      }
+    },
+    {
+      "step": 17,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          17,
+          22
+        ],
+        "weight": 10.5,
+        "current_mst_count": 16,
+        "total_cost": 107.32
+      }
+    },
+    {
+      "step": 18,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          15,
+          21
+        ],
+        "weight": 12.1,
+        "current_mst_count": 17,
+        "total_cost": 119.41999999999999
+      }
+    },
+    {
+      "step": 19,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          7,
+          10
+        ],
+        "weight": 12.12,
+        "current_mst_count": 18,
+        "total_cost": 131.54
+      }
+    },
+    {
+      "step": 20,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          20,
+          22
+        ],
+        "weight": 13.5,
+        "current_mst_count": 19,
+        "total_cost": 145.04
+      }
+    },
+    {
+      "step": 21,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          7,
+          13
+        ],
+        "weight": 14.2,
+        "current_mst_count": 20,
+        "total_cost": 159.23999999999998
+      }
+    },
+    {
+      "step": 22,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          12,
+          26
+        ],
+        "weight": 15.94,
+        "current_mst_count": 21,
+        "total_cost": 175.17999999999998
+      }
+    },
+    {
+      "step": 23,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          24,
+          25
+        ],
+        "weight": 16.33,
+        "current_mst_count": 22,
+        "total_cost": 191.51
+      }
+    },
+    {
+      "step": 24,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          16,
+          21
+        ],
+        "weight": 17.05,
+        "current_mst_count": 23,
+        "total_cost": 208.56
+      }
+    },
+    {
+      "step": 25,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          18,
+          21
+        ],
+        "weight": 17.55,
+        "current_mst_count": 24,
+        "total_cost": 226.11
+      }
+    },
+    {
+      "step": 26,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          14,
+          15
+        ],
+        "weight": 22.2,
+        "current_mst_count": 25,
+        "total_cost": 248.31
+      }
+    },
+    {
+      "step": 27,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          13,
+          14
+        ],
+        "weight": 24.6,
+        "current_mst_count": 26,
+        "total_cost": 272.91
+      }
+    },
+    {
+      "step": 28,
+      "event_type": "DYNAMIC_EDGE_WEIGHT",
+      "mutations": {
+        "target_edge": [
+          12,
+          26
+        ],
+        "old_weight": 15.94,
+        "new_weight": 31.88,
+        "strategy": "FULL_RECOMPUTE"
+      }
+    },
+    {
+      "step": 29,
+      "event_type": "INITIALIZATION",
+      "mutations": {
+        "total_edges": 31,
+        "sorted_edges": [
+          [
+            8,
+            9,
+            1.8
+          ],
+          [
+            10,
+            11,
+            2.57
+          ],
+          [
+            5,
+            6,
+            3.54
+          ],
+          [
+            0,
+            5,
+            4.82
+          ],
+          [
+            3,
+            6,
+            5.15
+          ],
+          [
+            2,
+            5,
+            5.62
+          ],
+          [
+            1,
+            6,
+            5.81
+          ],
+          [
+            22,
+            23,
+            6.82
+          ],
+          [
+            5,
+            8,
+            6.91
+          ],
+          [
+            25,
+            26,
+            7.66
+          ],
+          [
+            6,
+            7,
+            7.97
+          ],
+          [
+            7,
+            12,
+            8.88
+          ],
+          [
+            19,
+            22,
+            8.97
+          ],
+          [
+            21,
+            22,
+            9.8
+          ],
+          [
+            4,
+            6,
+            10.5
+          ],
+          [
+            17,
+            22,
+            10.5
+          ],
+          [
+            15,
+            21,
+            12.1
+          ],
+          [
+            7,
+            10,
+            12.12
+          ],
+          [
+            20,
+            22,
+            13.5
+          ],
+          [
+            7,
+            13,
+            14.2
+          ],
+          [
+            24,
+            25,
+            16.33
+          ],
+          [
+            16,
+            21,
+            17.05
+          ],
+          [
+            17,
+            21,
+            17.05
+          ],
+          [
+            18,
+            21,
+            17.55
+          ],
+          [
+            18,
+            22,
+            17.55
+          ],
+          [
+            11,
+            26,
+            17.7
+          ],
+          [
+            21,
+            23,
+            18.6
+          ],
+          [
+            14,
+            15,
+            22.2
+          ],
+          [
+            13,
+            14,
+            24.6
+          ],
+          [
+            23,
+            24,
+            28.71
+          ],
+          [
+            12,
+            26,
+            31.88
+          ]
+        ]
+      }
+    },
+    {
+      "step": 30,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          8,
+          9
+        ],
+        "weight": 1.8,
+        "current_mst_count": 1,
+        "total_cost": 1.8
+      }
+    },
+    {
+      "step": 31,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          10,
+          11
+        ],
+        "weight": 2.57,
+        "current_mst_count": 2,
+        "total_cost": 4.37
+      }
+    },
+    {
+      "step": 32,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          5,
+          6
+        ],
+        "weight": 3.54,
+        "current_mst_count": 3,
+        "total_cost": 7.91
+      }
+    },
+    {
+      "step": 33,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          0,
+          5
+        ],
+        "weight": 4.82,
+        "current_mst_count": 4,
+        "total_cost": 12.73
+      }
+    },
+    {
+      "step": 34,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          3,
+          6
+        ],
+        "weight": 5.15,
+        "current_mst_count": 5,
+        "total_cost": 17.880000000000003
+      }
+    },
+    {
+      "step": 35,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          2,
+          5
+        ],
+        "weight": 5.62,
+        "current_mst_count": 6,
+        "total_cost": 23.500000000000004
+      }
+    },
+    {
+      "step": 36,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          1,
+          6
+        ],
+        "weight": 5.81,
+        "current_mst_count": 7,
+        "total_cost": 29.310000000000002
+      }
+    },
+    {
+      "step": 37,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          22,
+          23
+        ],
+        "weight": 6.82,
+        "current_mst_count": 8,
+        "total_cost": 36.13
+      }
+    },
+    {
+      "step": 38,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          5,
+          8
+        ],
+        "weight": 6.91,
+        "current_mst_count": 9,
+        "total_cost": 43.040000000000006
+      }
+    },
+    {
+      "step": 39,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          25,
+          26
+        ],
+        "weight": 7.66,
+        "current_mst_count": 10,
+        "total_cost": 50.7
+      }
+    },
+    {
+      "step": 40,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          6,
+          7
+        ],
+        "weight": 7.97,
+        "current_mst_count": 11,
+        "total_cost": 58.67
+      }
+    },
+    {
+      "step": 41,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          7,
+          12
+        ],
+        "weight": 8.88,
+        "current_mst_count": 12,
+        "total_cost": 67.55
+      }
+    },
+    {
+      "step": 42,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          19,
+          22
+        ],
+        "weight": 8.97,
+        "current_mst_count": 13,
+        "total_cost": 76.52
+      }
+    },
+    {
+      "step": 43,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          21,
+          22
+        ],
+        "weight": 9.8,
+        "current_mst_count": 14,
+        "total_cost": 86.32
+      }
+    },
+    {
+      "step": 44,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          4,
+          6
+        ],
+        "weight": 10.5,
+        "current_mst_count": 15,
+        "total_cost": 96.82
+      }
+    },
+    {
+      "step": 45,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          17,
+          22
+        ],
+        "weight": 10.5,
+        "current_mst_count": 16,
+        "total_cost": 107.32
+      }
+    },
+    {
+      "step": 46,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          15,
+          21
+        ],
+        "weight": 12.1,
+        "current_mst_count": 17,
+        "total_cost": 119.41999999999999
+      }
+    },
+    {
+      "step": 47,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          7,
+          10
+        ],
+        "weight": 12.12,
+        "current_mst_count": 18,
+        "total_cost": 131.54
+      }
+    },
+    {
+      "step": 48,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          20,
+          22
+        ],
+        "weight": 13.5,
+        "current_mst_count": 19,
+        "total_cost": 145.04
+      }
+    },
+    {
+      "step": 49,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          7,
+          13
+        ],
+        "weight": 14.2,
+        "current_mst_count": 20,
+        "total_cost": 159.23999999999998
+      }
+    },
+    {
+      "step": 50,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          24,
+          25
+        ],
+        "weight": 16.33,
+        "current_mst_count": 21,
+        "total_cost": 175.57
+      }
+    },
+    {
+      "step": 51,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          16,
+          21
+        ],
+        "weight": 17.05,
+        "current_mst_count": 22,
+        "total_cost": 192.62
+      }
+    },
+    {
+      "step": 52,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          18,
+          21
+        ],
+        "weight": 17.55,
+        "current_mst_count": 23,
+        "total_cost": 210.17000000000002
+      }
+    },
+    {
+      "step": 53,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          11,
+          26
+        ],
+        "weight": 17.7,
+        "current_mst_count": 24,
+        "total_cost": 227.87
+      }
+    },
+    {
+      "step": 54,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          14,
+          15
+        ],
+        "weight": 22.2,
+        "current_mst_count": 25,
+        "total_cost": 250.07
+      }
+    },
+    {
+      "step": 55,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          13,
+          14
+        ],
+        "weight": 24.6,
+        "current_mst_count": 26,
+        "total_cost": 274.67
+      }
+    },
+    {
+      "step": 56,
+      "event_type": "DYNAMIC_EDGE_WEIGHT",
+      "mutations": {
+        "target_edge": [
+          13,
+          14
+        ],
+        "old_weight": 24.6,
+        "new_weight": 999.0,
+        "strategy": "FULL_RECOMPUTE"
+      }
+    },
+    {
+      "step": 57,
+      "event_type": "INITIALIZATION",
+      "mutations": {
+        "total_edges": 31,
+        "sorted_edges": [
+          [
+            8,
+            9,
+            1.8
+          ],
+          [
+            10,
+            11,
+            2.57
+          ],
+          [
+            5,
+            6,
+            3.54
+          ],
+          [
+            0,
+            5,
+            4.82
+          ],
+          [
+            3,
+            6,
+            5.15
+          ],
+          [
+            2,
+            5,
+            5.62
+          ],
+          [
+            1,
+            6,
+            5.81
+          ],
+          [
+            22,
+            23,
+            6.82
+          ],
+          [
+            5,
+            8,
+            6.91
+          ],
+          [
+            25,
+            26,
+            7.66
+          ],
+          [
+            6,
+            7,
+            7.97
+          ],
+          [
+            7,
+            12,
+            8.88
+          ],
+          [
+            19,
+            22,
+            8.97
+          ],
+          [
+            21,
+            22,
+            9.8
+          ],
+          [
+            4,
+            6,
+            10.5
+          ],
+          [
+            17,
+            22,
+            10.5
+          ],
+          [
+            15,
+            21,
+            12.1
+          ],
+          [
+            7,
+            10,
+            12.12
+          ],
+          [
+            20,
+            22,
+            13.5
+          ],
+          [
+            7,
+            13,
+            14.2
+          ],
+          [
+            24,
+            25,
+            16.33
+          ],
+          [
+            16,
+            21,
+            17.05
+          ],
+          [
+            17,
+            21,
+            17.05
+          ],
+          [
+            18,
+            21,
+            17.55
+          ],
+          [
+            18,
+            22,
+            17.55
+          ],
+          [
+            11,
+            26,
+            17.7
+          ],
+          [
+            21,
+            23,
+            18.6
+          ],
+          [
+            14,
+            15,
+            22.2
+          ],
+          [
+            23,
+            24,
+            28.71
+          ],
+          [
+            12,
+            26,
+            31.88
+          ],
+          [
+            13,
+            14,
+            999.0
+          ]
+        ]
+      }
+    },
+    {
+      "step": 58,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          8,
+          9
+        ],
+        "weight": 1.8,
+        "current_mst_count": 1,
+        "total_cost": 1.8
+      }
+    },
+    {
+      "step": 59,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          10,
+          11
+        ],
+        "weight": 2.57,
+        "current_mst_count": 2,
+        "total_cost": 4.37
+      }
+    },
+    {
+      "step": 60,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          5,
+          6
+        ],
+        "weight": 3.54,
+        "current_mst_count": 3,
+        "total_cost": 7.91
+      }
+    },
+    {
+      "step": 61,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          0,
+          5
+        ],
+        "weight": 4.82,
+        "current_mst_count": 4,
+        "total_cost": 12.73
+      }
+    },
+    {
+      "step": 62,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          3,
+          6
+        ],
+        "weight": 5.15,
+        "current_mst_count": 5,
+        "total_cost": 17.880000000000003
+      }
+    },
+    {
+      "step": 63,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          2,
+          5
+        ],
+        "weight": 5.62,
+        "current_mst_count": 6,
+        "total_cost": 23.500000000000004
+      }
+    },
+    {
+      "step": 64,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          1,
+          6
+        ],
+        "weight": 5.81,
+        "current_mst_count": 7,
+        "total_cost": 29.310000000000002
+      }
+    },
+    {
+      "step": 65,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          22,
+          23
+        ],
+        "weight": 6.82,
+        "current_mst_count": 8,
+        "total_cost": 36.13
+      }
+    },
+    {
+      "step": 66,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          5,
+          8
+        ],
+        "weight": 6.91,
+        "current_mst_count": 9,
+        "total_cost": 43.040000000000006
+      }
+    },
+    {
+      "step": 67,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          25,
+          26
+        ],
+        "weight": 7.66,
+        "current_mst_count": 10,
+        "total_cost": 50.7
+      }
+    },
+    {
+      "step": 68,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          6,
+          7
+        ],
+        "weight": 7.97,
+        "current_mst_count": 11,
+        "total_cost": 58.67
+      }
+    },
+    {
+      "step": 69,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          7,
+          12
+        ],
+        "weight": 8.88,
+        "current_mst_count": 12,
+        "total_cost": 67.55
+      }
+    },
+    {
+      "step": 70,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          19,
+          22
+        ],
+        "weight": 8.97,
+        "current_mst_count": 13,
+        "total_cost": 76.52
+      }
+    },
+    {
+      "step": 71,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          21,
+          22
+        ],
+        "weight": 9.8,
+        "current_mst_count": 14,
+        "total_cost": 86.32
+      }
+    },
+    {
+      "step": 72,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          4,
+          6
+        ],
+        "weight": 10.5,
+        "current_mst_count": 15,
+        "total_cost": 96.82
+      }
+    },
+    {
+      "step": 73,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          17,
+          22
+        ],
+        "weight": 10.5,
+        "current_mst_count": 16,
+        "total_cost": 107.32
+      }
+    },
+    {
+      "step": 74,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          15,
+          21
+        ],
+        "weight": 12.1,
+        "current_mst_count": 17,
+        "total_cost": 119.41999999999999
+      }
+    },
+    {
+      "step": 75,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          7,
+          10
+        ],
+        "weight": 12.12,
+        "current_mst_count": 18,
+        "total_cost": 131.54
+      }
+    },
+    {
+      "step": 76,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          20,
+          22
+        ],
+        "weight": 13.5,
+        "current_mst_count": 19,
+        "total_cost": 145.04
+      }
+    },
+    {
+      "step": 77,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          7,
+          13
+        ],
+        "weight": 14.2,
+        "current_mst_count": 20,
+        "total_cost": 159.23999999999998
+      }
+    },
+    {
+      "step": 78,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          24,
+          25
+        ],
+        "weight": 16.33,
+        "current_mst_count": 21,
+        "total_cost": 175.57
+      }
+    },
+    {
+      "step": 79,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          16,
+          21
+        ],
+        "weight": 17.05,
+        "current_mst_count": 22,
+        "total_cost": 192.62
+      }
+    },
+    {
+      "step": 80,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          18,
+          21
+        ],
+        "weight": 17.55,
+        "current_mst_count": 23,
+        "total_cost": 210.17000000000002
+      }
+    },
+    {
+      "step": 81,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          11,
+          26
+        ],
+        "weight": 17.7,
+        "current_mst_count": 24,
+        "total_cost": 227.87
+      }
+    },
+    {
+      "step": 82,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          14,
+          15
+        ],
+        "weight": 22.2,
+        "current_mst_count": 25,
+        "total_cost": 250.07
+      }
+    },
+    {
+      "step": 83,
+      "event_type": "EDGE_ADDED",
+      "mutations": {
+        "added_edge": [
+          23,
+          24
+        ],
+        "weight": 28.71,
+        "current_mst_count": 26,
+        "total_cost": 278.78
+      }
+    }
+  ]
+}

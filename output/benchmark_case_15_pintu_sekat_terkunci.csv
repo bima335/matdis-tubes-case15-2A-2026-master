@@ -1,0 +1,3 @@
+case,algorithm,init_cost,final_cost,init_steps,repair_steps,steps,initial_ms,reroute_ms,total_ms,events_count,repeats
+case_15_pintu_sekat_terkunci,StaticKruskal,272.91,278.78,27,56,83,0.3366280018235557,0.5313459999160841,0.8679740017396398,2,50
+case_15_pintu_sekat_terkunci,SubtreeRepair,272.91,278.78,27,8,35,0.3723519991035573,0.3827880002791062,0.7551399993826635,2,50
