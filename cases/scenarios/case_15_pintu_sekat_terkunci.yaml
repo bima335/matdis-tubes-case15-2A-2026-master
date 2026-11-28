@@ -3,54 +3,223 @@ title: "Jaringan Komunikasi: Pintu Sekat Otomatis Terkunci (Re-Koneksi Sinyal)"
 description: "Skenario N=5 berbasis Minimum Spanning Tree (MST). Terkuncinya pintu sekat otomatis memutus kabel kontrol utama, menuntut pembentukan kembali jaringan topologi sinyal sirkuit dengan total jarak/kabel minimum."
 
 nodes:
+  # ---------- AREA 1 (sayap barat) ----------
   - id: 0
-    label: "Panel Utama Kontrol Gedung (Start / Master)"
-    pos: [0.0, 0.0]
+    label: "V1 - Bedroom 1A (Area 1, atas kiri)"
+    pos: [2.8, 7.5]
   - id: 1
-    label: "Modul Sekat Sektor 1"
-    pos: [6.0, 4.0]
+    label: "V2 - Bedroom 1B (Area 1, atas kanan)"
+    pos: [4.5, 7.5]
   - id: 2
-    label: "Modul Sekat Sektor 2"
-    pos: [6.0, -4.0]
+    label: "V3 - Bedroom 1C (Area 1, bawah kiri)"
+    pos: [3.2, 2.4]
   - id: 3
-    label: "Modul Sekat Tangga Darurat"
-    pos: [12.0, 0.0]
+    label: "V4 - Bedroom 1D (Area 1, bawah tengah)"
+    pos: [5.8, 2.4]
   - id: 4
-    label: "Terminal Relay Sirkuit Akhir (Goal)"
-    pos: [18.0, 0.0]
+    label: "V5 - Bedroom 1E (Area 1, bawah kanan, berbatasan Lounge)"
+    pos: [8.4, 2.4]
+  - id: 5
+    label: "V6 - Koridor Area 1 Barat"
+    pos: [3.3, 5.3]
+  - id: 6
+    label: "V7 - Koridor Area 1 Tengah"
+    pos: [6.1, 4.9]
+  - id: 7
+    label: "V8 - Koridor Area 1 Timur (Persimpangan Ramp)"
+    pos: [8.8, 6.6]
+  - id: 8
+    label: "V9 - Smoke Stop Door X-Barat"
+    pos: [1.8, 5.0]
+  - id: 9
+    label: "V10 - Lounge Barat (Refuge)"
+    pos: [1.0, 3.8]
+  - id: 10
+    label: "V11 - Smoke Stop Door X-Utara"
+    pos: [7.9, 9.3]
+  - id: 11
+    label: "V12 - Koridor ke Hospital / Admin / Area Merokok Outdoor"
+    pos: [8.4, 11.3]
+  - id: 12
+    label: "V13 - Ramp (Pintu Masuk Fire Crew)"
+    pos: [10.3, 8.9]
+  # ---------- ZONA API ----------
+  - id: 13
+    label: "V14 - Smoke Stop Door X (Area 1 -> Lounge, Pintu Ganda)"
+    pos: [9.7, 5.0]
+  - id: 14
+    label: "V15 - LOUNGE (Titik Api)"
+    pos: [11.9, 3.9]
+  - id: 15
+    label: "V16 - Smoke Stop Door X (Lounge -> Area 2)"
+    pos: [14.1, 3.6]
+  # ---------- AREA 2 (sayap timur) ----------
+  - id: 16
+    label: "V17 - Bedroom 2A (Area 2, atas kiri)"
+    pos: [14.1, 7.3]
+  - id: 17
+    label: "V18 - Bedroom 2B (Area 2, atas kanan)"
+    pos: [16.3, 7.3]
+  - id: 18
+    label: "V19 - Bedroom 2C (Area 2, bawah kiri)"
+    pos: [15.4, 1.4]
+  - id: 19
+    label: "V20 - Bedroom 2D (Area 2, bawah tengah)"
+    pos: [18.1, 1.4]
+  - id: 20
+    label: "V21 - Bedroom 2E (Area 2, bawah kanan)"
+    pos: [20.9, 1.4]
+  - id: 21
+    label: "V22 - Koridor Area 2 Barat"
+    pos: [15.2, 4.5]
+  - id: 22
+    label: "V23 - Koridor Area 2 Tengah (5 Orang Dievakuasi)"
+    pos: [17.1, 4.0]
+  - id: 23
+    label: "V24 - Koridor Area 2 Utara (Menuju Exit)"
+    pos: [18.4, 6.4]
+  - id: 24
+    label: "V25 - Pintu Exit Kunci Digital"
+    pos: [17.3, 8.2]
+  - id: 25
+    label: "V26 - Tangga Up (Luar Pintu Exit)"
+    pos: [19.1, 7.5]
+  # ---------- TUJUAN ----------
+  - id: 26
+    label: "V27 - Titik Kumpul / Area Aman Luar (Goal)"
+    pos: [22.5, 12.6]
 
 edges:
-  - from: 0
-    to: 1
-    weight: 5.0
-    capacity: 10.0
-  - from: 0
-    to: 2
-    weight: 9.0
-    capacity: 10.0
-  - from: 1
-    to: 2
-    weight: 3.0
-    capacity: 5.0
-  - from: 1
-    to: 3
-    weight: 7.0
-    capacity: 8.0
-  - from: 2
-    to: 3
-    weight: 4.0
-    capacity: 8.0
-  - from: 3
-    to: 4
-    weight: 6.0
-    capacity: 12.0
+  # ---------- Area 1 ----------
+  - from: 0     # V1 - V6
+    to: 5
+    weight: 1.0
+    capacity: 1.0
+  - from: 2     # V3 - V6
+    to: 5
+    weight: 1.0
+    capacity: 1.0
+  - from: 1     # V2 - V7
+    to: 6
+    weight: 1.0
+    capacity: 1.0
+  - from: 3     # V4 - V7
+    to: 6
+    weight: 1.0
+    capacity: 1.0
+  - from: 4     # V5 - V7
+    to: 6
+    weight: 1.0
+    capacity: 1.0
+  - from: 5     # V6 - V7
+    to: 6
+    weight: 1.0
+    capacity: 1.0
+  - from: 6     # V7 - V8
+    to: 7
+    weight: 1.0
+    capacity: 1.0
+  - from: 5     # V6 - V9
+    to: 8
+    weight: 1.0
+    capacity: 1.0
+  - from: 8     # V9 - V10
+    to: 9
+    weight: 1.0
+    capacity: 1.0
+  - from: 7     # V8 - V11
+    to: 10
+    weight: 1.0
+    capacity: 1.0
+  - from: 10    # V11 - V12
+    to: 11
+    weight: 1.0
+    capacity: 1.0
+  - from: 7     # V8 - V13
+    to: 12
+    weight: 1.0
+    capacity: 1.0
+  # ---------- Zona api ----------
+  - from: 7     # V8 - V14
+    to: 13
+    weight: 1.0
+    capacity: 1.0
+  - from: 13    # V14 - V15
+    to: 14
+    weight: 1.0
+    capacity: 1.0
+  - from: 14    # V15 - V16
+    to: 15
+    weight: 1.0
+    capacity: 1.0
+  - from: 15    # V16 - V22
+    to: 21
+    weight: 1.0
+    capacity: 1.0
+  # ---------- Area 2 ----------
+  - from: 16    # V17 - V22
+    to: 21
+    weight: 1.0
+    capacity: 1.0
+  - from: 17    # V18 - V22
+    to: 21
+    weight: 1.0
+    capacity: 1.0
+  - from: 18    # V19 - V22
+    to: 21
+    weight: 1.0
+    capacity: 1.0
+  - from: 18    # V19 - V23
+    to: 22
+    weight: 1.0
+    capacity: 1.0
+  - from: 17    # V18 - V23
+    to: 22
+    weight: 1.0
+    capacity: 1.0
+  - from: 19    # V20 - V23
+    to: 22
+    weight: 1.0
+    capacity: 1.0
+  - from: 20    # V21 - V23
+    to: 22
+    weight: 1.0
+    capacity: 1.0
+  - from: 21    # V22 - V23
+    to: 22
+    weight: 1.0
+    capacity: 1.0
+  - from: 21    # V22 - V24
+    to: 23
+    weight: 1.0
+    capacity: 1.0
+  - from: 22    # V23 - V24
+    to: 23
+    weight: 1.0
+    capacity: 1.0
+  - from: 23    # V24 - V25
+    to: 24
+    weight: 1.0
+    capacity: 1.0
+  - from: 24    # V25 - V26
+    to: 25
+    weight: 1.0
+    capacity: 1.0
+  # ---------- Menuju titik kumpul ----------
+  - from: 11    # V12 - V27
+    to: 26
+    weight: 1.0
+    capacity: 1.0
+  - from: 12    # V13 - V27
+    to: 26
+    weight: 1.0
+    capacity: 1.0
+  - from: 25    # V26 - V27
+    to: 26
+    weight: 1.0
+    capacity: 1.0
 
 execution_plan:
-  start_node: 0
-  goal_node: 4
-  events:
-    - step: 1
-      type: "DYNAMIC_EDGE_WEIGHT"
-      target_edge: [0, 1]
-      new_weight: 80.0
-      description: "Pintu Sekat Otomatis Terkunci memutus jalur kabel kontrol (Edge 0 -> 1), algoritma MST merutekan ulang topologi sinyal sirkuit terkecil!"
+  start_node: 22   # V23 - Koridor Area 2 Tengah (5 orang dievakuasi)
+  goal_node: 26    # V27 - Titik Kumpul
+  events: []
