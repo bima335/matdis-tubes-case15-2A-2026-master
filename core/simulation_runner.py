@@ -1,3 +1,4 @@
+import inspect
 import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
@@ -10,18 +11,20 @@ class RerouteResult:
     description: str
     target_edge: Tuple[int, int]
     new_weight: float
-    path: List[int]
+    path: List[Any]
     cost: float
     elapsed_ms: float
+    steps: int = 0
 
 
 @dataclass
 class SimulationResult:
     metadata: Dict[str, Any]
     algorithm_name: str
-    initial_path: List[int]
+    initial_path: List[Any]
     initial_cost: float
     initial_elapsed_ms: float
+    initial_steps: int = 0
     reroutes: List[RerouteResult] = field(default_factory=list)
     skipped_events: List[Dict[str, Any]] = field(default_factory=list)
 
@@ -58,13 +61,26 @@ class SimulationRunner:
     def attach(self, observer: SimulationObserver) -> None:
         self.observers.append(observer)
 
+    def _invoke_run(self, start_node: int, goal_node: int):
+        sig = inspect.signature(self.solver.run)
+        positional_params = [
+            p
+            for p in sig.parameters.values()
+            if p.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
+        ]
+        if len(positional_params) == 0:
+            return self.solver.run()
+        return self.solver.run(start_node, goal_node)
+
     def execute(self) -> SimulationResult:
         start_node = self.plan["start_node"]
         goal_node = self.plan["goal_node"]
 
+        steps_before = self.solver.step_count
         t_start = time.perf_counter()
-        path, cost = self.solver.run(start_node, goal_node)
+        path, cost = self._invoke_run(start_node, goal_node)
         initial_elapsed_ms = (time.perf_counter() - t_start) * 1000
+        initial_steps = self.solver.step_count - steps_before
 
         result = SimulationResult(
             metadata=self.metadata,
@@ -72,6 +88,7 @@ class SimulationRunner:
             initial_path=path,
             initial_cost=cost,
             initial_elapsed_ms=initial_elapsed_ms,
+            initial_steps=initial_steps,
         )
         self._notify("on_initial_route", result)
 
@@ -99,9 +116,11 @@ class SimulationRunner:
             "goal": goal_node,
         }
 
+        steps_before = self.solver.step_count
         t_start = time.perf_counter()
         path, cost = self.solver.handle_dynamic_event(event_data)
         elapsed_ms = (time.perf_counter() - t_start) * 1000
+        event_steps = self.solver.step_count - steps_before
 
         return RerouteResult(
             description=event.get("description", ""),
@@ -110,6 +129,7 @@ class SimulationRunner:
             path=path,
             cost=cost,
             elapsed_ms=elapsed_ms,
+            steps=event_steps,
         )
 
     def _notify(self, hook: str, *args) -> None:

@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+import copy
 import json
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -21,6 +22,7 @@ class BaseGraphAlgorithm(ABC):
         self.graph = graph_model.nx_graph  # Backwards compatibility dengan NetworkX
         self.step_count = 0
         self.delta_logs = []
+        self._initial_topology = copy.deepcopy(graph_model.get_topology_dict())
 
     @abstractmethod
     def run(self, start_node: int, goal_node: int):
@@ -55,7 +57,7 @@ class BaseGraphAlgorithm(ABC):
         export_data = {
             "metadata": metadata or {},
             "total_steps": self.step_count,
-            "initial_topology": self.model.get_topology_dict(),
+            "initial_topology": self._initial_topology,
             "raw_quantitative_trace": self.delta_logs,
         }
 

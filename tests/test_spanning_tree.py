@@ -68,7 +68,7 @@ def test_mst_dynamic_event_cost_match(loaded_mst_scenario):
         _, cost_basic = kruskal.handle_dynamic_event(event_data)
         _, cost_advance = subtree.handle_dynamic_event(event_data)
 
-        assert cost_basic == cost_advance, (
+        assert cost_basic == pytest.approx(cost_advance), (
             f"Dynamic cost mismatch on {yaml_path} event {event['target_edge']}: "
             f"{cost_basic} != {cost_advance}"
         )

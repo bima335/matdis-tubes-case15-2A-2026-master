@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case 15 — Dynamic MST Evacuation Visualizer (Auckland Rest Home)</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">MST</div>
+      <div>
+        <h1>Case 15: Dynamic MST Evacuation Visualizer</h1>
+        <p class="subtitle">Studi Kasus Kebakaran Auckland Rest Home (NZFS Heads Up Issue 002) &bull; 27 Vertex &bull; 31 Edge</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="algo-switch" role="group" aria-label="Pilih Algoritma">
+        <button id="btnAlgoAdvance" class="algo-btn active" data-algo="subtree_repair">
+          SubtreeRepair <span class="tag-adv">Advance</span>
+        </button>
+        <button id="btnAlgoBasic" class="algo-btn" data-algo="static_kruskal">
+          StaticKruskal <span class="tag-basic">Basic</span>
+        </button>
+      </div>
+
+      <label class="upload-btn" title="Muat file JSON trace dari folder output/">
+        Muat JSON
+        <input type="file" id="jsonFileInput" accept=".json" hidden />
+      </label>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Panel Kiri: Kanvas Graf Interaktif -->
+    <section class="canvas-card">
+      <div class="canvas-header">
+        <div>
+          <span id="phaseBadge" class="phase-badge phase-normal">FASE 1: KONDISI NORMAL</span>
+          <h2 id="canvasTitle">Inisialisasi Graf Evakuasi</h2>
+        </div>
+        <div class="canvas-meta">
+          <span id="stepPill" class="meta-pill">Step 0 / 0</span>
+          <span id="eventTypePill" class="meta-pill meta-event">READY</span>
+        </div>
+      </div>
+
+      <div class="svg-container" id="svgContainer">
+        <svg id="graphSvg" viewBox="0 0 1100 660" preserveAspectRatio="xMidYMid meet"></svg>
+        <div id="hoverTooltip" class="tooltip hidden"></div>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-item"><i class="line line-mst"></i> Sisi MST Aktif</span>
+        <span class="legend-item"><i class="line line-new"></i> Sisi Pengganti / Baru</span>
+        <span class="legend-item"><i class="line line-event"></i> Sisi Terdampak Event</span>
+        <span class="legend-item"><i class="line line-bg"></i> Koridor Cadangan</span>
+        <span class="legend-divider"></span>
+        <span class="legend-item"><i class="dot dot-safe"></i> 1 Aman</span>
+        <span class="legend-item"><i class="dot dot-med"></i> 3 Sedang</span>
+        <span class="legend-item"><i class="dot dot-door"></i> 4 Tinggi</span>
+        <span class="legend-item"><i class="dot dot-fire"></i> 5 Titik Api (V15)</span>
+        <span class="legend-item"><i class="dot dot-goal"></i> Titik Kumpul (V27)</span>
+      </div>
+    </section>
+
+    <!-- Panel Kanan: Kontrol Replay, Metrik & Komparasi -->
+    <aside class="sidebar">
+      <!-- Kontrol Fase -->
+      <div class="panel">
+        <h3 class="panel-title">Lompat Fase Simulasi</h3>
+        <div class="phase-buttons">
+          <button id="btnPhaseNormal" class="phase-btn active">Normal (Awal)</button>
+          <button id="btnPhaseT1" class="phase-btn">Event t1 (Asap Ramp)</button>
+          <button id="btnPhaseT2" class="phase-btn">Event t2 (Blokade Lounge)</button>
+        </div>
+      </div>
+
+      <!-- Kontrol Step-by-Step -->
+      <div class="panel">
+        <div class="panel-title-row">
+          <h3 class="panel-title">Kontrol Replay Step-by-Step</h3>
+          <select id="speedSelect" class="speed-select" aria-label="Kecepatan animasi">
+            <option value="1100">0.5x</option>
+            <option value="650" selected>1x</option>
+            <option value="320">2x</option>
+            <option value="140">4x</option>
+          </select>
+        </div>
+
+        <div class="playback-row">
+          <button id="btnReset" class="ctrl-btn" title="Kembali ke awal">&#9198;</button>
+          <button id="btnPrev" class="ctrl-btn" title="Langkah sebelumnya">&#9664; Prev</button>
+          <button id="btnPlay" class="ctrl-btn ctrl-primary" title="Play / Pause">&#9654; Play</button>
+          <button id="btnNext" class="ctrl-btn" title="Langkah berikutnya">Next &#9654;</button>
+        </div>
+
+        <div class="scrubber-wrap">
+          <input type="range" id="stepSlider" min="0" max="0" value="0" />
+          <div class="scrubber-labels">
+            <span>Step 0</span>
+            <span id="sliderMaxLabel">Step 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Metrik Real-time -->
+      <div class="panel">
+        <h3 class="panel-title">Metrik State Saat Ini</h3>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <span class="kpi-label">Total Bobot MST</span>
+            <strong id="kpiCost" class="kpi-value">0.00</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Sisi Terhubung</span>
+            <strong id="kpiEdges" class="kpi-value">0 / 26</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Total Step Log</span>
+            <strong id="kpiSteps" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Strategi Dinamis</span>
+            <strong id="kpiStrategy" class="kpi-value kpi-small">-</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Narasi Step Aktif -->
+      <div class="panel">
+        <h3 class="panel-title">Narasi Langkah Aktif</h3>
+        <div id="stepNarrative" class="narrative-box">
+          Memuat data simulasi Case 15...
+        </div>
+      </div>
+
+      <!-- Ringkasan Benchmark Basic vs Advance -->
+      <div class="panel">
+        <h3 class="panel-title">Komparasi Basic vs Advance (Case 15)</h3>
+        <div id="comparisonDashboard" class="comparison-box"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="assets/js/trace-data.js"></script>
+  <script src="assets/js/entropy-dashboard.js"></script>
+  <script src="assets/js/replayer-engine.js"></script>
+</body>
+</html>
